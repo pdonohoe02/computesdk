@@ -76,6 +76,15 @@ describe('create', () => {
     expect(mockFromName).toHaveBeenCalledWith('a2', { createIfMissing: true });
   });
 
+  it('sends a timeout to a persistent sandbox only when one was given', async () => {
+    await floo({ apiKey: 'k', appName: 'a6' }).sandbox.create();
+    await floo({ apiKey: 'k', appName: 'a6', timeout: 120_000 }).sandbox.create();
+    await floo({ apiKey: 'k', appName: 'a6', persistent: false }).sandbox.create();
+    await floo({ apiKey: 'k', appName: 'a6' }).sandbox.create({ experimentalEnableSnapshot: true } as any);
+    expect(mockCreate.mock.calls[0][2]).not.toHaveProperty('timeoutMs');
+    expect(mockCreate.mock.calls.slice(1).map((call) => call[2].timeoutMs)).toEqual([120_000, 900_000, 900_000]);
+  });
+
   it('leaves persistence off when configured so', async () => {
     await floo({ apiKey: 'k', appName: 'a3', persistent: false }).sandbox.create();
     expect(mockCreate.mock.calls[0][2].experimentalPersistent).toBeUndefined();

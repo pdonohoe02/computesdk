@@ -1913,8 +1913,8 @@ importers:
         specifier: workspace:*
         version: link:../computesdk
       floo-sandbox:
-        specifier: ^0.7.15
-        version: 0.7.15
+        specifier: ^0.8.0
+        version: 0.8.0
     devDependencies:
       '@computesdk/test-utils':
         specifier: workspace:*
@@ -9199,8 +9199,8 @@ packages:
   flatted@3.3.3:
     resolution: {integrity: sha512-GX+ysw4PBCz0PzosHDepZGANEuFCMLrnRTiEy9McGjmkCQYwRq4A/X786G/fjM/+OjsWSU1ZrY5qyARZmO/uwg==}
 
-  floo-sandbox@0.7.15:
-    resolution: {integrity: sha512-5wskMj8MOsme2hThfdMVtaSTSuvypDTqLuL+N5ST/oK3Y0vW6raiDMvk6uLo/6rRk+IvP0i5QiDEWhr99ug0Vw==}
+  floo-sandbox@0.8.0:
+    resolution: {integrity: sha512-XWK0P7/cc6+NtCvhXHrVv7dzi9hV9nVqbu8h6aS/u9c31oep1+3lfmNb1bSNs2me/uZJ+m8x0IgcyrWoXEyTUw==}
     engines: {node: '>=22.19.0'}
 
   follow-redirects@1.15.11:
@@ -17576,7 +17576,7 @@ snapshots:
 
   flatted@3.3.3: {}
 
-  floo-sandbox@0.7.15: {}
+  floo-sandbox@0.8.0: {}
 
   follow-redirects@1.15.11: {}
 

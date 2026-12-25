@@ -26,7 +26,7 @@ export interface FlooConfig {
   orgId?: string;
   /** The floo app sandboxes run under; defaults to FLOO_APP_NAME, then a name derived from the org or key. */
   appName?: string;
-  /** Sandbox lifetime in ms when the caller gives none (default 15 minutes). */
+  /** Sandbox lifetime in ms when the caller gives none (default 24 hours if persistent, else 15 minutes). */
   timeout?: number;
   /** Create persistent sandboxes (default true). */
   persistent?: boolean;
@@ -45,9 +45,9 @@ const DEFAULT_TIMEOUT_MS = 15 * 60_000;
 
 /**
  * Longest a floo sandbox can live on Pro, Team and Enterprise: floo refuses a create `timeout` above 86400 s ("timeout must
- * be a positive number of seconds, 86400 at most"). A persistent sandbox (the default here) is
- * given that day by floo-sandbox whatever `timeout` says; one made with `persistent: false`, or
- * from a preset, ends at its `timeout` (15 minutes when none is given). There is no API to move
+ * be a positive number of seconds, 86400 at most"). A sandbox ends at its `timeout`. With none, a
+ * persistent one (the default here) is given that day by floo-sandbox, and one made with
+ * `persistent: false`, or from a preset, 15 minutes. There is no API to move
  * a running sandbox's deadline, so none is declared extendable. No `defaultMs`: with no `timeout`
  * a persistent sandbox gets the day and any other 15 minutes.
  */
@@ -347,7 +347,10 @@ const _floo = defineProvider<any, any>({
           params.experimentalPersistent = true;
           delete params.experimentalEnableSnapshot;
         }
-        params.timeoutMs = timeout ?? config.timeout ?? DEFAULT_TIMEOUT_MS;
+        // A persistent sandbox lives a day unless a timeout was asked for: the default 15 minutes
+        // is not one, and floo-sandbox 0.8 ends a persistent sandbox at the timeout it is given.
+        const timeoutMs = timeout ?? config.timeout ?? (params.experimentalPersistent ? undefined : DEFAULT_TIMEOUT_MS);
+        if (timeoutMs !== undefined) params.timeoutMs = timeoutMs;
         if (envs && Object.keys(envs).length > 0) params.env = envs;
         if (name) params.name = name;
         if (isUnifiedVolumeMounts(volumes)) {

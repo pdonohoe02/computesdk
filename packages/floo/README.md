@@ -47,7 +47,7 @@ await sandbox.destroy();
 | `apiUrl` | `FLOO_API_URL` | `https://api.getfloo.com` |
 | `orgId` | `FLOO_ORG_ID` | the key's own org |
 | `appName` | `FLOO_APP_NAME` | `computesdk-<digest of org or key>` |
-| `timeout` | | 15 minutes |
+| `timeout` | | 24 hours if persistent, else 15 minutes |
 | `persistent` | | `true` |
 
 Sandboxes run under a floo app, created on first use. App names are unique across floo, so the default name carries a short digest of the org or key.
@@ -67,7 +67,7 @@ Pass `cpu` and `memoryMiB` on create. Of ComputeSDK's standard size classes, `xl
 
 ## Behaviour
 
-- **Persistent by default.** A persistent sandbox keeps what runs in it between commands, can pause and resume, and lives 24 hours: floo-sandbox gives it a day whatever `timeout` says, so a persistent sandbox does not end at a create `timeout`. Pass `persistent: false` in config for sandboxes that start a machine only while a command runs.
+- **Persistent by default.** A persistent sandbox keeps what runs in it between commands, can pause and resume, and lives 24 hours unless you give a `timeout`. Pass `persistent: false` in config for sandboxes that start a machine only while a command runs.
 - **Lifetime:** at most 24 hours on Pro, Team and Enterprise, and one hour on Starter. On Starter, pass `persistent: false` and a `timeout` of an hour or less. There is no API to extend a running sandbox.
 - **Pause and resume:** `sandbox.pause()` / `sandbox.resume()` keep files, memory and running processes. Only a persistent sandbox can pause.
 - **Snapshots** are memory snapshots: the source keeps running, and `create({ snapshotId })` restores one, processes included, on this or any other machine. Create the source with `experimentalEnableSnapshot: true`; such a sandbox is not persistent. A snapshot expires by itself.
